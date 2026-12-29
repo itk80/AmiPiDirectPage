@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "product": "AmiPi Direct",
+  "releases": "https://github.com/itk80",
+  "boards": [
+    {"id": "cm5", "name": "Compute Module 5", "status": "Works, in testing", "version": "0.1.0-dev.1", "starts": "eMMC, NVMe", "download": null, "sha256": null},
+    {"id": "cm4", "name": "Compute Module 4", "status": "Port started", "version": null, "starts": "planned: eMMC, microSD", "download": null, "sha256": null},
+    {"id": "pi5", "name": "Raspberry Pi 5", "status": "Planned", "version": null, "starts": "planned: microSD", "download": null, "sha256": null},
+    {"id": "pi4", "name": "Raspberry Pi 4", "status": "Port started", "version": null, "starts": "planned: microSD", "download": null, "sha256": null}
+  ]
+}

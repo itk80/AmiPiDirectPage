@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AmiPi Direct: AmigaOS 4.1 on your classic Amiga</title>
+<meta name="description" content="AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it.">
+<meta property="og:title" content="AmiPi Direct">
+<meta property="og:description" content="AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it.">
+<meta property="og:url" content="https://amipi.direct/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23E81023' d='M1 1h7l7 7-7 7H1l7-7z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1729);--ink:light-dark(#0c1729,#f4f7fb);--soft:light-dark(#4b566a,#b3bfd1);
+--red:light-dark(#e81023,#ff3a46);--field:light-dark(#e81023,#c40d1d);--cyan:light-dark(#00a8cc,#2ed3f2);--link:light-dark(#00718a,#2ed3f2);
+--pale:light-dark(#e3f6fa,#12283d);--rule:light-dark(#d5dbe4,#2a3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5.4vw,54px);max-width:17ch}h2{font-size:clamp(28px,3.8vw,40px);max-width:22ch}h3{font-size:19px;letter-spacing:0}
+p{margin:14px 0 0;max-width:64ch}a{color:var(--link)}.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+header{padding:18px max(5vw,16px)}header .in{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:23px;color:var(--ink);text-decoration:none}.logo svg{width:38px;height:38px}.logo i{font-weight:400;color:var(--cyan)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:44px}nav a:hover{text-decoration:underline}
+.hero{display:grid;gap:20px 6vw;padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,48px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.pic{background:var(--field);color:#fff;position:relative}.pic svg{display:block;width:100%;max-width:1180px;margin:auto}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-weight:600;padding:0 max(5vw,16px) 24px;max-width:1300px;margin:auto;font-size:clamp(14px,1.6vw,18px);line-height:1.3}
+.stack1{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:6px}
+.stack1 li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;padding:16px 20px;font-weight:600;background:var(--ink);color:var(--bg)}.stack1 span{font-weight:400}
+.stack1 .own{background:var(--pale);color:var(--ink)}.stack1 .hw{background:light-dark(#4b566a,#55637a);color:#fff}.stack1 .ami{background:var(--field);color:#fff}
+.speed,.thanks{background:var(--pale)}
+.row b{font-variant-numeric:tabular-nums}.row div{grid-column:1/-1;height:18px;background:light-dark(#8d99ac,#66758d)}.row.d div{background:var(--red)}.row.d{font-weight:600}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px;margin-top:44px;padding-top:28px;border-top:2px solid var(--ink)}
+.big b{display:block;margin-bottom:6px;font-size:clamp(26px,2.7vw,32px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:28px}th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:15px;color:var(--soft);border-bottom:2px solid var(--ink)}td:first-child{font-weight:600}
+.yes{font-weight:600;color:var(--link)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px clamp(28px,4vw,56px);margin-top:32px}
+.cols ul{margin:12px 0 0;padding-left:20px}.cols li{margin-top:8px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px}
+.steps li{border-top:6px solid var(--red);padding-top:16px}
+.navy{background:light-dark(#0c1729,#070e1a);color:#f4f7fb}.navy .soft,.navy small{color:#b3bfd1}.navy a{color:#2ed3f2}
+footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}.hero p:first-child{margin-top:0}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft);font-weight:400}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 240 240"><path fill="var(--red)" d="M0 0H120L240 120 120 240H0L120 120Z"/>
+<g fill="#fff"><path id="half" d="M48 5H96V48H55L48 41ZM144 31 161 48H144ZM96 48H144V96H103L96 89ZM192 79 209 96H192Z"/><use href="#half" transform="matrix(1 0 0 -1 0 240)"/><path d="M144 96h48v48h-48zM0 112h203v16H0z"/><circle cx="203" cy="120" r="18"/></g>
+<g fill="#00a8cc"><path d="M0 115h203v10H0z"/><circle cx="203" cy="120" r="15"/></g><circle cx="203" cy="120" r="6" fill="#fff"/></symbol>
+<pattern id="keys" width="17" height="17" patternUnits="userSpaceOnUse" x="50" y="150"><rect x="1" y="1" width="15" height="15" rx="2.5" fill="#fbf9f3"/><rect x="1" y="13" width="15" height="3" rx="1.5" fill="#c9c2b2"/></pattern>
+</defs></svg>
+
+<header><div class="in"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#arrow"/></svg><span>AmiPi <i>Direct</i></span></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#boards">Boards</a><a href="#start">Get started</a><a href="#next">Roadmap</a></nav></div></header>
+
+<main id="top">
+<section class="band hero in" style="padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1300px">
+<h1>AmigaOS 4.1 on your classic Amiga, started directly</h1>
+<div><p>AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it, and leaves the real chipset, keyboard and ports in charge of what they always did.</p>
+<div class="btns"><a class="btn main" href="https://github.com/itk80">Follow on GitHub</a><a class="btn" href="#how">See how it works</a></div>
+<p><small>In development. There is nothing to download yet.</small></p></div></section>
+
+<div class="pic"><svg viewBox="0 0 1000 340" role="img" aria-label="An Amiga 1200 connected through the AmiPi Direct arrow to a monitor showing a desktop">
+<g fill="#0c1729" opacity=".28"><path d="M34 100h316v186H34zM676 72h304v190H676zM772 262h112v50H772z"/></g>
+<path fill="#fff" d="M340 159h360v22H340z"/><path fill="#00a8cc" d="M340 164h360v12H340z"/>
+<rect x="24" y="86" width="316" height="188" rx="9" fill="#ece7da"/><path d="M24 260h316v5a9 9 0 0 1-9 9H33a9 9 0 0 1-9-9z" fill="#c9c2b2"/>
+<g stroke="#b7af9d" stroke-width="3"><path d="M120 98v32M130 98v32M140 98v32M150 98v32M160 98v32M170 98v32M180 98v32M190 98v32M200 98v32M210 98v32M220 98v32M230 98v32"/></g>
+<rect x="38" y="104" width="54" height="16" rx="2" fill="#d8d1c0"/><g><rect x="262" y="104" width="18" height="6" fill="#19b35a"/><rect x="284" y="104" width="18" height="6" fill="#f0b400"/><rect x="306" y="104" width="18" height="6" fill="#e81023"/></g>
+<rect x="44" y="144" width="276" height="108" rx="4" fill="#a9a190"/><path d="M50 150h170v85H50zM237 150h34v34h-34zM237 218h34v17h-34zM288 150h17v85h-17z" fill="url(#keys)"/><rect x="101" y="219" width="102" height="15" rx="2.5" fill="#fbf9f3"/>
+<circle cx="340" cy="170" r="16" fill="#fff"/><circle cx="340" cy="170" r="9" fill="#00a8cc"/>
+<g transform="translate(404 60) scale(.917)"><path fill="#fff" d="M0 0H120L240 120 120 240H0L120 120Z"/><g fill="#e81023"><use href="#half"/><use href="#half" transform="matrix(1 0 0 -1 0 240)"/><path d="M144 96h48v48h-48z"/></g><path fill="#fff" d="M0 108h203v24H0z"/><path fill="#00a8cc" d="M0 113.500h203v13H0z"/><circle cx="203" cy="120" r="23" fill="#fff"/><circle cx="203" cy="120" r="18" fill="#00a8cc"/><circle cx="203" cy="120" r="7" fill="#fff"/></g>
+<rect x="664" y="58" width="304" height="190" rx="7" fill="#0c1729"/><rect x="674" y="68" width="284" height="164" fill="#5f8fb4"/><path fill="#7ba6c6" d="M674 170q80-46 150-18t134-26v106H674z"/>
+<rect x="674" y="68" width="284" height="11" fill="#fff"/><path fill="#0c1729" d="M680 72h42v3h-42zM936 71h6v5h-6zM946 71h6v5h-6z"/>
+<g><path fill="#0c1729" opacity=".3" d="M716 104h132v82H716zM800 142h132v72H800z"/><path fill="#fff" d="M710 98h132v82H710z"/><path fill="#00718a" d="M710 98h132v11H710z"/><path fill="#d5dbe4" d="M720 118h24v20h-24zM754 118h24v20h-24zM788 118h24v20h-24zM720 148h24v20h-24zM754 148h24v20h-24z"/>
+<path fill="#f4f7fb" d="M794 136h132v72H794z"/><path fill="#e81023" d="M794 136h132v11H794z"/><path fill="#4b566a" d="M802 156h84v4h-84zM802 166h104v4H802zM802 176h62v4h-62zM802 186h92v4h-92z"/></g>
+<path fill="#0c1729" d="M790 248h52v42h-52z"/><path fill="#1f2d45" d="M760 290h112v12H760z"/><circle cx="664" cy="170" r="16" fill="#fff"/><circle cx="664" cy="170" r="9" fill="#00a8cc"/></svg>
+<div class="cap"><span>Your Amiga 1200, chipset and all</span><span>AmiPi Direct on the Pi</span><span>AmigaOS 4.1 over HDMI, 1920 × 1080</span></div></div>
+
+<section class="band" id="how"><div class="in"><h2>From the Raspberry Pi to AmigaOS</h2>
+<p>AmigaOS 4.1 is a PowerPC system. AmiPi Direct starts it as one: the loader reads the kernel from your system disk, checks it and hands it to the PowerPC engine.</p>
+<ol class="stack1"><li>AmigaOS 4.1<span>kernel, drivers, programs</span></li><li class="own">PowerPC 603e engine<span>translation, memory management, exceptions</span></li><li class="own">Loader and device support<span>display, sound, network, USB, disks</span></li><li class="hw">Raspberry Pi and PiStorm32-lite</li><li class="ami">Amiga 1200</li></ol>
+<div class="cols"><div><h3>The real Amiga stays</h3><p>Graphics chips, Paula, CIAs, keyboard and joystick ports are the ones on your mainboard. The firmware reaches them the way a processor card does.</p></div>
+<div><h3>Modern hardware joins in</h3><p>HDMI with Picasso96, Warp3D and MiniGL on the Pi's graphics processor, Gigabit Ethernet, USB, NVMe, eMMC, and sound over HDMI.</p></div>
+<div><h3>Your files stay as they are</h3><p>No file of AmigaOS on your disk is changed. Permanent writes are read back and compared before they count as done.</p></div></div></div></section>
+
+<section class="band speed" id="features"><div class="in"><h2>What AmigaOS gets to work with</h2>
+<div class="big"><div><b>1584 MiB</b>of memory on a board with 2 GB, without Zorro cards</div><div><b>1920 × 1080</b>Workbench over HDMI through Picasso96</div><div><b>Warp3D, MiniGL</b>3D on the graphics processor of the Pi</div><div><b>NVMe, eMMC</b>as ordinary AmigaOS disks</div></div></div></section>
+
+<section class="band" id="boards"><div class="in"><h2>Boards and versions</h2><p>You need a board with at least 2 GB of memory.</p>
+<table class="stack"><thead><tr><th>Board</th><th>Status</th><th>Version</th><th>Starts from</th></tr></thead><tbody id="list"></tbody></table></div></section>
+
+<section class="band" id="start" style="padding-top:0"><div class="in"><h2>What getting started will look like</h2>
+<ol class="steps"><li><h3>Bring your AmigaOS</h3><p>AmigaOS 4.1 Final Edition for Classic is sold by Hyperion Entertainment as a <a href="https://www.hyperion-entertainment.com/index.php/where-to-buy/direct-downloads">direct download</a>. It is not part of AmiPi Direct.</p></li>
+<li><h3>Download from GitHub</h3><p>Releases, source code and checksums live on GitHub. This site only tells you what is new and where it is.</p></li>
+<li><h3>Update from Workbench</h3><p>The updater shows what is installed and what is available. You decide what to update, and firmware is never replaced without a clear yes.</p></li></ol></div></section>
+
+<section class="band thanks" id="thanks"><div class="in"><h2>It began with Emu68</h2>
+<div class="cols"><div><p>The idea for this project was born from <a href="https://github.com/michalsc/Emu68">Emu68</a> by Michal Schulz. Emu68 showed how much a Raspberry Pi can do inside a classic Amiga, and it is outstanding work. AmiPi603, our first project, was built on it, and that is how AmigaOS 4.1 first ran on this hardware for us.</p></div>
+<div><p>AmiPi Direct has a narrower job: it runs only AmigaOS 4.1, a PowerPC system, so it does not need Emu68 in the form AmiPi603 used it. If you want AmigaOS 3.x and 68k software on a PiStorm, Emu68 is the place to go.</p><p>Thank you, Michal and all Emu68 contributors, and thank you to Claude Schwarz and the <a href="https://github.com/captain-amygdala/pistorm">PiStorm</a> community, whose adapter makes all of this possible.</p></div></div></div></section>
+
+<section class="band navy" id="next"><div class="in"><h2>Where the project stands</h2>
+<div class="cols"><div><h3>Working on the Amiga</h3><ul><li>Workbench on HDMI, started from eMMC or NVMe</li><li>Warp3D and MiniGL, Quake and Quake II</li><li>Ethernet, USB mouse and memory sticks</li><li>Sound over HDMI</li></ul></div>
+<div><h3>In progress</h3><ul><li>Compute Module 4 and Raspberry Pi 4</li><li>Moving an AmiPi603 installation over</li><li>Further work on the PowerPC engine</li></ul></div>
+<div><h3>Planned</h3><ul><li>Raspberry Pi 5</li><li>Classic games through WHDLoad on the real chipset, started from Workbench</li><li>Starting the firmware itself from NVMe</li><li>Wi-Fi and a start-up screen</li></ul></div></div></div></section>
+
+</main>
+<footer class="navy"><div class="in"><span class="logo" style="color:#fff"><svg aria-hidden="true"><use href="#arrow"/></svg><span>AmiPi <i style="color:#2ed3f2">Direct</i></span></span>
+<p class="soft">Free software under the Mozilla Public License 2.0. The earlier project, <a href="https://github.com/itk80/AmiPi603">AmiPi603</a>, is available today. AmiPi Direct is an independent project, not affiliated with Hyperion Entertainment, the PiStorm project or Raspberry Pi Ltd. Names are trademarks of their owners.</p></div></footer>
+<script>
+{
+// The rows come from versions.json, the list the updater reads
+fetch('versions.json').then(r=>r.json()).then(v=>{
+document.getElementById('list').replaceChildren(...v.boards.map(b=>{const tr=document.createElement('tr');
+[['Board',b.name],['Status',b.status],['Version',b.version??'not yet'],['Starts from',b.starts]].forEach(([h,t])=>{const td=tr.insertCell();td.dataset.l=h;td.textContent=t;if(h==='Status'&&b.version)td.className='yes'});return tr}))
+}).catch(()=>{document.getElementById('list').innerHTML='<tr><td colspan="4">The list did not load. The releases on GitHub are always current.</td></tr>'});
+}
+</script></body></html>
