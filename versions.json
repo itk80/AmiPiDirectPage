@@ -1,11 +1,87 @@
 {
   "schema": 1,
   "product": "AmiPi Direct",
-  "releases": "https://github.com/itk80",
+  "releases": "https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0",
   "boards": [
-    {"id": "cm5", "name": "Compute Module 5", "status": "Works, in testing", "version": "0.1.0-dev.1", "starts": "eMMC, NVMe", "download": null, "sha256": null},
-    {"id": "cm4", "name": "Compute Module 4", "status": "Port started", "version": null, "starts": "planned: eMMC, microSD", "download": null, "sha256": null},
-    {"id": "pi5", "name": "Raspberry Pi 5", "status": "Planned", "version": null, "starts": "planned: microSD", "download": null, "sha256": null},
-    {"id": "pi4", "name": "Raspberry Pi 4", "status": "Port started", "version": null, "starts": "planned: microSD", "download": null, "sha256": null}
+    {
+      "id": "cm5",
+      "name": "Compute Module 5",
+      "status": "Included",
+      "version": "0.1.0",
+      "starts": "eMMC, SD (Lite) or dedicated NVMe profile",
+      "download": null,
+      "sha256": null
+    },
+    {
+      "id": "cm4",
+      "name": "Compute Module 4",
+      "status": "Included",
+      "version": "0.1.0",
+      "starts": "eMMC or SD (Lite)",
+      "download": null,
+      "sha256": null
+    },
+    {
+      "id": "pi5",
+      "name": "Raspberry Pi 5B",
+      "status": "Included",
+      "version": "0.1.0",
+      "starts": "microSD",
+      "download": null,
+      "sha256": null
+    },
+    {
+      "id": "pi4",
+      "name": "Raspberry Pi 4B",
+      "status": "Included",
+      "version": "0.1.0",
+      "starts": "microSD",
+      "download": null,
+      "sha256": null
+    }
+  ],
+  "version": "0.1.0",
+  "access": "private",
+  "assets": [
+    {
+      "name": "AmiPi-Direct-0.1.0-macOS-arm64.dmg",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPi-Direct-0.1.0-macOS-arm64.dmg",
+      "sha256": "658d385b3d38bf62cbaa5b0baea360fcfa937cde7a11bf47137d3619f3022fea"
+    },
+    {
+      "name": "AmiPi-Direct-0.1.0-Windows-x64.exe",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPi-Direct-0.1.0-Windows-x64.exe",
+      "sha256": "b9cd2c03ac8227eb8af640b3a65c24147d79dc564656c6753cdc38dee8a387bd"
+    },
+    {
+      "name": "AmiPiDirect-0.1.0-builder-sources.zip",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPiDirect-0.1.0-builder-sources.zip",
+      "sha256": "96c1269e4e3b41c68efa5c0c6db584ed4a97eee448eb34cc128a6ab9baabede1"
+    },
+    {
+      "name": "AmiPiDirect-0.1.0-gl-sources.tar",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPiDirect-0.1.0-gl-sources.tar",
+      "sha256": "878a7f26a3039dae133e707a24834482a4465d8df7cae18a87538aeee5ec5dc6"
+    },
+    {
+      "name": "AmiPiDirect-Tools-0.1.0-W4.zip",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPiDirect-Tools-0.1.0-W4.zip",
+      "sha256": "b52165bf84b8248bce79a55fd0632ff88b037de97274342832383cd5964ca8d7"
+    },
+    {
+      "name": "INSTALL.md",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/INSTALL.md",
+      "sha256": "f3dfce777dafb984dfec2673194f090a76467110f7f16646a3921ee6bd31566d"
+    },
+    {
+      "name": "MIGRACJA.md",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/MIGRACJA.md",
+      "sha256": "f0f1dbde23b743af3dd7a3d3def962d0ec2d757b4897c510791f040d8d181437"
+    },
+    {
+      "name": "SHA256SUMS",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/SHA256SUMS",
+      "sha256": "d74cbf6c45b0930cf45495c6972c90fdfd1e51c10a65b1c8a1da3ebd80332cc1"
+    }
   ]
 }

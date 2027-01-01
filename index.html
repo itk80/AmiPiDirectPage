@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>AmiPi Direct: AmigaOS 4.1 on your classic Amiga</title>
-<meta name="description" content="AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it.">
+<meta name="description" content="Boot AmigaOS 4.1 on an Amiga 1200 with PiStorm32 and a Raspberry Pi 4B, CM4, 5B or CM5. Launch WHDLoad games and demos from Workbench with AmiPiPlay.">
 <meta property="og:title" content="AmiPi Direct">
-<meta property="og:description" content="AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it.">
+<meta property="og:description" content="Boot AmigaOS 4.1 on an Amiga 1200 with PiStorm32 and a Raspberry Pi 4B, CM4, 5B or CM5. Launch WHDLoad games and demos from Workbench with AmiPiPlay.">
 <meta property="og:url" content="https://amipi.direct/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23E81023' d='M1 1h7l7 7-7 7H1l7-7z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -58,14 +58,14 @@ footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
 </defs></svg>
 
 <header><div class="in"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#arrow"/></svg><span>AmiPi <i>Direct</i></span></a>
-<nav aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#boards">Boards</a><a href="#start">Get started</a><a href="#next">Roadmap</a></nav></div></header>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#boards">Boards</a><a href="#start">Get started</a><a href="#next">Release status</a></nav></div></header>
 
 <main id="top">
 <section class="band hero in" style="padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1300px">
-<h1>AmigaOS 4.1 on your classic Amiga, started directly</h1>
-<div><p>AmiPi Direct is firmware for a Raspberry Pi in the processor slot of an Amiga 1200. It starts your own AmigaOS 4.1 straight on a PowerPC engine written for it, and leaves the real chipset, keyboard and ports in charge of what they always did.</p>
-<div class="btns"><a class="btn main" href="https://github.com/itk80">Follow on GitHub</a><a class="btn" href="#how">See how it works</a></div>
-<p><small>In development. There is nothing to download yet.</small></p></div></section>
+<div><strong class="yes">AmiPi Direct 0.1.0</strong><h1>AmigaOS 4.1 on your Amiga 1200</h1></div>
+<div><p>Boot straight into Workbench with PiStorm32 and a Raspberry Pi. Launch a classic WHDLoad game or demo with AmiPiPlay and return to your desktop with <strong>Ctrl+F10</strong>.</p>
+<div class="btns"><a class="btn main" href="#start">Get started</a><a class="btn" href="https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0">View release on GitHub</a></div>
+<p><small>Private release · Sign in with an authorised GitHub account to download.</small></p></div></section>
 
 <div class="pic"><svg viewBox="0 0 1000 340" role="img" aria-label="An Amiga 1200 connected through the AmiPi Direct arrow to a monitor showing a desktop">
 <g fill="#0c1729" opacity=".28"><path d="M34 100h316v186H34zM676 72h304v190H676zM772 262h112v50H772z"/></g>
@@ -84,41 +84,44 @@ footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
 <div class="cap"><span>Your Amiga 1200, chipset and all</span><span>AmiPi Direct on the Pi</span><span>AmigaOS 4.1 over HDMI, 1920 × 1080</span></div></div>
 
 <section class="band" id="how"><div class="in"><h2>From the Raspberry Pi to AmigaOS</h2>
-<p>AmigaOS 4.1 is a PowerPC system. AmiPi Direct starts it as one: the loader reads the kernel from your system disk, checks it and hands it to the PowerPC engine.</p>
-<ol class="stack1"><li>AmigaOS 4.1<span>kernel, drivers, programs</span></li><li class="own">PowerPC 603e engine<span>translation, memory management, exceptions</span></li><li class="own">Loader and device support<span>display, sound, network, USB, disks</span></li><li class="hw">Raspberry Pi and PiStorm32-lite</li><li class="ami">Amiga 1200</li></ol>
-<div class="cols"><div><h3>The real Amiga stays</h3><p>Graphics chips, Paula, CIAs, keyboard and joystick ports are the ones on your mainboard. The firmware reaches them the way a processor card does.</p></div>
-<div><h3>Modern hardware joins in</h3><p>HDMI with Picasso96, Warp3D and MiniGL on the Pi's graphics processor, Gigabit Ethernet, USB, NVMe, eMMC, and sound over HDMI.</p></div>
-<div><h3>Your files stay as they are</h3><p>No file of AmigaOS on your disk is changed. Permanent writes are read back and compared before they count as done.</p></div></div></div></section>
+<p><strong>AmiPi Direct runs its own PowerPC 603e engine.</strong> The AmigaOS 4.1 kernel is PowerPC software, so it needs no 68k emulator to boot. AmiPi Direct neither includes nor requires the Emu68 emulator.</p>
+<ol class="stack1"><li>AmigaOS 4.1<span>kernel, drivers, programs</span></li><li class="own">PowerPC 603e engine<span>PPC-to-ARM64 JIT, MMU and exceptions</span></li><li class="own">Loader and device support<span>display, sound, network, USB, disks</span></li><li class="hw">Raspberry Pi and PiStorm32-lite</li><li class="ami">Amiga 1200</li></ol>
+<div class="cols"><div><h3>PowerPC on ARM64</h3><p>The just-in-time compiler translates PowerPC instructions into ARM64 code. The engine’s own MMU handles address translation and memory protection.</p></div>
+<div><h3>Real Amiga hardware</h3><p>The PiStorm32 bridge connects the Raspberry Pi to the Amiga motherboard. Keep using your Amiga keyboard and plug a joystick into the original port.</p></div>
+<div><h3>WHDLoad on ARM</h3><p>AmiPiPlay controls the built-in PUAE emulator from AmigaOS 4.1. PUAE runs directly on an ARM core, outside the PowerPC JIT, and emulates the classic chipset, including Paula audio.</p></div></div></div></section>
 
-<section class="band speed" id="features"><div class="in"><h2>What AmigaOS gets to work with</h2>
-<div class="big"><div><b>1584 MiB</b>of memory on a board with 2 GB, without Zorro cards</div><div><b>1920 × 1080</b>Workbench over HDMI through Picasso96</div><div><b>Warp3D, MiniGL</b>3D on the graphics processor of the Pi</div><div><b>NVMe, eMMC</b>as ordinary AmigaOS disks</div></div></div></section>
+<section class="band speed" id="features"><div class="in"><h2>What’s in 0.1.0</h2>
+<div class="big"><div><b>HDMI</b>Picasso96 Workbench up to 1920 × 1080, startup log and audio</div><div><b>Graphics</b>Composite, Warp3D and Mesa on ARM</div><div><b>Networking</b>Ethernet and Wi-Fi on supported boards with PiNet</div><div><b>USB</b>Mouse, keyboard and read-only USB storage</div></div>
+<div class="cols"><div><h3>On Workbench</h3><p>Open <strong>AmiPi Apps</strong> for PiMon, PiNet, AmiPiHDD, DirectUpdate and AmiPiPlay. The English instructions are in <strong>AmiPiDocs</strong>.</p></div>
+<div><h3>Games and demos</h3><p>Close Mesa applications first. In AmiPiPlay, open <strong>Kickstarts</strong>, select your own ROMs, add a game drawer and rescan. Games, demos and ROMs are supplied separately.</p></div>
+<div><h3>Updates</h3><p>DirectUpdate supports individual signed packages and firmware trials. Verification requires AmiSSL 5.25 or newer. The client cannot fetch private GitHub assets anonymously.</p></div></div></div></section>
 
-<section class="band" id="boards"><div class="in"><h2>Boards and versions</h2><p>You need a board with at least 2 GB of memory.</p>
-<table class="stack"><thead><tr><th>Board</th><th>Status</th><th>Version</th><th>Starts from</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<section class="band" id="boards"><div class="in"><h2>Boards and storage</h2><p>Use a compatible PiStorm32 setup with at least <strong>2 GB of Raspberry Pi RAM</strong>. One SD / eMMC image includes firmware for all four models. Choose NVMe separately for a compatible CM5 setup.</p>
+<table class="stack"><thead><tr><th>Board</th><th>Storage</th><th>Version</th></tr></thead><tbody id="list">
+<tr><td data-l="Board">Compute Module 5</td><td data-l="Storage">eMMC, SD (Lite) or dedicated NVMe profile</td><td data-l="Version">0.1.0</td></tr>
+<tr><td data-l="Board">Compute Module 4</td><td data-l="Storage">eMMC or SD (Lite)</td><td data-l="Version">0.1.0</td></tr>
+<tr><td data-l="Board">Raspberry Pi 5B</td><td data-l="Storage">microSD</td><td data-l="Version">0.1.0</td></tr>
+<tr><td data-l="Board">Raspberry Pi 4B</td><td data-l="Storage">microSD</td><td data-l="Version">0.1.0</td></tr>
+</tbody></table><p><small>The dedicated CM5 NVMe profile requires a blank drive with 512-byte logical sectors. Never format an unrecognised disk.</small></p></div></section>
 
-<section class="band" id="start" style="padding-top:0"><div class="in"><h2>What getting started will look like</h2>
-<ol class="steps"><li><h3>Bring your AmigaOS</h3><p>AmigaOS 4.1 Final Edition for Classic is sold by Hyperion Entertainment as a <a href="https://www.hyperion-entertainment.com/index.php/where-to-buy/direct-downloads">direct download</a>. It is not part of AmiPi Direct.</p></li>
-<li><h3>Download from GitHub</h3><p>Releases, source code and checksums live on GitHub. This site only tells you what is new and where it is.</p></li>
-<li><h3>Update from Workbench</h3><p>The updater shows what is installed and what is available. You decide what to update, and firmware is never replaced without a clear yes.</p></li></ol></div></section>
+<section class="band" id="start" style="padding-top:0"><div class="in"><h2>Build your system image</h2>
+<ol class="steps"><li><h3>1. Get AmigaOS</h3><p><a href="https://www.hyperion-entertainment.com/index.php/where-to-buy/direct-downloads/174-amigaos-41-final-edition-for-classic">Buy AmigaOS 4.1 Final Edition for Classic from Hyperion</a>. Put your ISO and the original Update 1, 2 and 3 LHA archives in one folder. OS4 boots without a separate classic Kickstart ROM.</p></li>
+<li><h3>2. Choose a builder</h3><p>Sign in to the <a href="https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0">private GitHub release</a>. Download the DMG for Apple Silicon Macs or the EXE for Windows x64. Verify the file against SHA256SUMS. The builder includes the firmware, drivers, apps and emulator.</p></li>
+<li><h3>3. Create and write the IMG</h3><p>Choose your installation folder, select storage and set partition sizes. You can let the last volume expand on first boot. Build offline, then write the IMG to a spare drive. Writing erases the target.</p></li></ol>
+<p><strong>Moving from AmiPi603?</strong> Back up the entire drive. Use <strong>Migrate AmiPi603 image</strong> on a copy, then test the candidate on spare media. Keep the original untouched.</p>
+<p><a href="https://github.com/itk80/AmiPiDirect/blob/main/README.md">English quick start</a> · <a href="https://github.com/itk80/AmiPiDirect/blob/main/docs/RC2-install.md">Installation</a> · <a href="https://github.com/itk80/AmiPiDirect/blob/main/tools/migrate/README.md">Migration</a> · <a href="https://github.com/itk80/AmiPiDirect/tree/main/tools/mkcard/AmiPiDocs">App guides</a></p></div></section>
 
 <section class="band thanks" id="thanks"><div class="in"><h2>It began with Emu68</h2>
-<div class="cols"><div><p>The idea for this project was born from <a href="https://github.com/michalsc/Emu68">Emu68</a> by Michal Schulz. Emu68 showed how much a Raspberry Pi can do inside a classic Amiga, and it is outstanding work. AmiPi603, our first project, was built on it, and that is how AmigaOS 4.1 first ran on this hardware for us.</p></div>
-<div><p>AmiPi Direct has a narrower job: it runs only AmigaOS 4.1, a PowerPC system, so it does not need Emu68 in the form AmiPi603 used it. If you want AmigaOS 3.x and 68k software on a PiStorm, Emu68 is the place to go.</p><p>Thank you, Michal and all Emu68 contributors, and thank you to Claude Schwarz and the <a href="https://github.com/captain-amygdala/pistorm">PiStorm</a> community, whose adapter makes all of this possible.</p></div></div></div></section>
+<div class="cols"><div><p>Michał Schulz’s <a href="https://github.com/michalsc/Emu68">Emu68</a> showed what a Raspberry Pi could do inside a classic Amiga. It powered our earlier <a href="https://github.com/itk80/AmiPi603">AmiPi603</a> project and inspired AmiPi Direct.</p></div>
+<div><p>Thank you to Michał and the Emu68 contributors, the PiStorm team, AROS, Mesa, libretro-uae and everyone who helped test on real Amigas.</p></div></div></div></section>
 
 <section class="band navy" id="next"><div class="in"><h2>Where the project stands</h2>
-<div class="cols"><div><h3>Working on the Amiga</h3><ul><li>Workbench on HDMI, started from eMMC or NVMe</li><li>Warp3D and MiniGL, Quake and Quake II</li><li>Ethernet, USB mouse and memory sticks</li><li>Sound over HDMI</li></ul></div>
-<div><h3>In progress</h3><ul><li>Compute Module 4 and Raspberry Pi 4</li><li>Moving an AmiPi603 installation over</li><li>Further work on the PowerPC engine</li></ul></div>
-<div><h3>Planned</h3><ul><li>Raspberry Pi 5</li><li>Classic games through WHDLoad on the real chipset, started from Workbench</li><li>Starting the firmware itself from NVMe</li><li>Wi-Fi and a start-up screen</li></ul></div></div></div></section>
+<div class="cols"><div><h3>Hardware testing</h3><p>All four models are included. Testing the final image on every configuration is still in progress. Keep a working fallback card.</p></div>
+<div><h3>Desktop installers</h3><p>The macOS app has an ad hoc signature and is not notarised. The Windows app is unsigned. Native Windows acceptance testing is still pending.</p></div>
+<div><h3>Recovery</h3><p>Physical migration and firmware rollback tests are still in progress. A stalled firmware trial may require a manual reset. After committing an update, recovery is manual.</p></div></div></div></section>
 
 </main>
 <footer class="navy"><div class="in"><span class="logo" style="color:#fff"><svg aria-hidden="true"><use href="#arrow"/></svg><span>AmiPi <i style="color:#2ed3f2">Direct</i></span></span>
-<p class="soft">Free software under the Mozilla Public License 2.0. The earlier project, <a href="https://github.com/itk80/AmiPi603">AmiPi603</a>, is available today. AmiPi Direct is an independent project, not affiliated with Hyperion Entertainment, the PiStorm project or Raspberry Pi Ltd. Names are trademarks of their owners.</p></div></footer>
-<script>
-{
-// The rows come from versions.json, the list the updater reads
-fetch('versions.json').then(r=>r.json()).then(v=>{
-document.getElementById('list').replaceChildren(...v.boards.map(b=>{const tr=document.createElement('tr');
-[['Board',b.name],['Status',b.status],['Version',b.version??'not yet'],['Starts from',b.starts]].forEach(([h,t])=>{const td=tr.insertCell();td.dataset.l=h;td.textContent=t;if(h==='Status'&&b.version)td.className='yes'});return tr}))
-}).catch(()=>{document.getElementById('list').innerHTML='<tr><td colspan="4">The list did not load. The releases on GitHub are always current.</td></tr>'});
-}
-</script></body></html>
+<p class="soft">AmiPi Direct source is under MPL 2.0 unless marked otherwise. PUAE is a separate GPLv2 program. See the <a href="https://github.com/itk80/AmiPiDirect/blob/main/NOTICE">licences and source packages</a> for third-party terms. AmigaOS is sold separately.</p>
+<p class="soft">AmiPi Direct is an independent project with no affiliation to Hyperion Entertainment, the PiStorm project or Raspberry Pi Ltd. Trademarks belong to their owners. <a href="figtree-OFL.txt">Figtree font licence</a></p></div></footer>
+</body></html>
