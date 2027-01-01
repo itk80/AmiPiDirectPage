@@ -65,7 +65,7 @@ footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
 <div><strong class="yes">AmiPi Direct 0.1.0</strong><h1>AmigaOS 4.1 on your Amiga 1200</h1></div>
 <div><p>Boot straight into Workbench with PiStorm32 and a Raspberry Pi. Launch a classic WHDLoad game or demo with AmiPiPlay and return to your desktop with <strong>Ctrl+F10</strong>.</p>
 <div class="btns"><a class="btn main" href="#start">Get started</a><a class="btn" href="https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0">View release on GitHub</a></div>
-<p><small>Private release · Sign in with an authorised GitHub account to download.</small></p></div></section>
+<p><small>Public release · No GitHub account required.</small></p></div></section>
 
 <div class="pic"><svg viewBox="0 0 1000 340" role="img" aria-label="An Amiga 1200 connected through the AmiPi Direct arrow to a monitor showing a desktop">
 <g fill="#0c1729" opacity=".28"><path d="M34 100h316v186H34zM676 72h304v190H676zM772 262h112v50H772z"/></g>
@@ -94,7 +94,7 @@ footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
 <div class="big"><div><b>HDMI</b>Picasso96 Workbench up to 1920 × 1080, startup log and audio</div><div><b>Graphics</b>Composite, Warp3D and Mesa on ARM</div><div><b>Networking</b>Ethernet and Wi-Fi on supported boards with PiNet</div><div><b>USB</b>Mouse, keyboard and read-only USB storage</div></div>
 <div class="cols"><div><h3>On Workbench</h3><p>Open <strong>AmiPi Apps</strong> for PiMon, PiNet, AmiPiHDD, DirectUpdate and AmiPiPlay. The English instructions are in <strong>AmiPiDocs</strong>.</p></div>
 <div><h3>Games and demos</h3><p>Close Mesa applications first. In AmiPiPlay, open <strong>Kickstarts</strong>, select your own ROMs, add a game drawer and rescan. Games, demos and ROMs are supplied separately.</p></div>
-<div><h3>Updates</h3><p>DirectUpdate supports individual signed packages and firmware trials. Verification requires AmiSSL 5.25 or newer. The client cannot fetch private GitHub assets anonymously.</p></div></div></div></section>
+<div><h3>Updates</h3><p>DirectUpdate supports individual signed packages and firmware trials. Verification requires AmiSSL 5.25 or newer. Use only signed update packages intended for your installation.</p></div></div></div></section>
 
 <section class="band" id="boards"><div class="in"><h2>Boards and storage</h2><p>Use a compatible PiStorm32 setup with at least <strong>2 GB of Raspberry Pi RAM</strong>. One SD / eMMC image includes firmware for all four models. Choose NVMe separately for a compatible CM5 setup.</p>
 <table class="stack"><thead><tr><th>Board</th><th>Storage</th><th>Version</th></tr></thead><tbody id="list">
@@ -106,7 +106,7 @@ footer{padding:36px max(5vw,16px) 48px}footer p{max-width:90ch;font-size:15px}
 
 <section class="band" id="start" style="padding-top:0"><div class="in"><h2>Build your system image</h2>
 <ol class="steps"><li><h3>1. Get AmigaOS</h3><p><a href="https://www.hyperion-entertainment.com/index.php/where-to-buy/direct-downloads/174-amigaos-41-final-edition-for-classic">Buy AmigaOS 4.1 Final Edition for Classic from Hyperion</a>. Put your ISO and the original Update 1, 2 and 3 LHA archives in one folder. OS4 boots without a separate classic Kickstart ROM.</p></li>
-<li><h3>2. Choose a builder</h3><p>Sign in to the <a href="https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0">private GitHub release</a>. Download the DMG for Apple Silicon Macs or the EXE for Windows x64. Verify the file against SHA256SUMS. The builder includes the firmware, drivers, apps and emulator.</p></li>
+<li><h3>2. Choose a builder</h3><p>Open the <a href="https://github.com/itk80/AmiPiDirect/releases/tag/v0.1.0">GitHub release</a>. Download the DMG for Apple Silicon Macs or the EXE for Windows x64. Verify the file against SHA256SUMS. The builder includes the firmware, drivers, apps and emulator.</p></li>
 <li><h3>3. Create and write the IMG</h3><p>Choose your installation folder, select storage and set partition sizes. You can let the last volume expand on first boot. Build offline, then write the IMG to a spare drive. Writing erases the target.</p></li></ol>
 <p><strong>Moving from AmiPi603?</strong> Back up the entire drive. Use <strong>Migrate AmiPi603 image</strong> on a copy, then test the candidate on spare media. Keep the original untouched.</p>
 <p><a href="https://github.com/itk80/AmiPiDirect/blob/main/README.md">English quick start</a> · <a href="https://github.com/itk80/AmiPiDirect/blob/main/docs/RC2-install.md">Installation</a> · <a href="https://github.com/itk80/AmiPiDirect/blob/main/tools/migrate/README.md">Migration</a> · <a href="https://github.com/itk80/AmiPiDirect/tree/main/tools/mkcard/AmiPiDocs">App guides</a></p></div></section>
