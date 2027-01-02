@@ -56,7 +56,7 @@
     {
       "name": "AmiPiDirect-0.1.0-builder-sources.zip",
       "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPiDirect-0.1.0-builder-sources.zip",
-      "sha256": "96c1269e4e3b41c68efa5c0c6db584ed4a97eee448eb34cc128a6ab9baabede1"
+      "sha256": "c983520a99f59d79412c802d6bac01fa8ba05870459bbf6ffb53361bafbfd968"
     },
     {
       "name": "AmiPiDirect-0.1.0-gl-sources.tar",
@@ -81,7 +81,22 @@
     {
       "name": "SHA256SUMS",
       "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/SHA256SUMS",
-      "sha256": "d74cbf6c45b0930cf45495c6972c90fdfd1e51c10a65b1c8a1da3ebd80332cc1"
+      "sha256": "faf2329881662826a09387efe7d08747c083f9e8a49fd4617b787fe1b8fba297"
+    },
+    {
+      "name": "AmiPi-Direct-0.1.0-Windows-x64-with-licence.zip",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPi-Direct-0.1.0-Windows-x64-with-licence.zip",
+      "sha256": "a48ae5a59198005aac3601829e02b5116231095b3ab8d441ad8d31dffc221247"
+    },
+    {
+      "name": "AmiPi-Direct-0.1.0-macOS-arm64-with-licence.zip",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/AmiPi-Direct-0.1.0-macOS-arm64-with-licence.zip",
+      "sha256": "e6543f155bf1479f5d9c554a1707fb069d3ed1bce02ed1451174546c3edea5e9"
+    },
+    {
+      "name": "firmware_ps32_bcm2712.LICENSE.txt",
+      "download": "https://github.com/itk80/AmiPiDirect/releases/download/v0.1.0/firmware_ps32_bcm2712.LICENSE.txt",
+      "sha256": "cf2499c66841505e5d91ec9149c14be78090cd0dbfa4233e633fe68d5ea08ad8"
     }
   ]
 }
